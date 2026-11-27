@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SpeKtur – Sistem Perlindungan &amp; Intervensi Sahsiah Terpadu</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mut:#556078;--br:#0b5cad;--bi:#fff;--ln:#d8e0ee;--ok:#157347;--wn:#9a5b00;--bd:#b42318;--soft:#e6f0fc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1523;--card:#172136;--ink:#e8edf7;--mut:#9fabc4;--br:#5aa2f0;--bi:#0b1220;--ln:#2a3550;--ok:#4cc38a;--wn:#f0b34a;--bd:#ff8a80;--soft:#1b2a45;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1523;--card:#172136;--ink:#e8edf7;--mut:#9fabc4;--br:#5aa2f0;--bi:#0b1220;--ln:#2a3550;--ok:#4cc38a;--wn:#f0b34a;--bd:#ff8a80;--soft:#1b2a45;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--br)}
+.w{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:var(--br);color:var(--bi)}
+header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding-top:10px;padding-bottom:10px}
+header b{font-size:1.15rem}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:inherit;text-decoration:none;padding:7px 11px;border-radius:8px;font-weight:600;font-size:.92rem}
+nav a.on{background:rgba(0,0,0,.2)}
+.th{background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;padding:6px 11px;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
+h1{font-size:1.65rem;margin:.7em 0 .2em}h2{font-size:1.2rem;margin:.1em 0 .5em}
+.m{color:var(--mut)}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:18px;margin:14px 0}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:14px}
+.t{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--ln);border-top:5px solid var(--br);border-radius:14px;padding:18px;text-align:center}
+.t span{display:block;font-size:2rem}.t b{display:block;margin-top:4px}.t small{color:var(--mut)}
+.n{background:var(--soft);border-left:4px solid var(--br);padding:10px 14px;border-radius:8px;font-size:.92rem}
+.n.x{border-left-color:var(--wn)}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.r{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.f{display:flex;gap:8px}
+.b{display:inline-block;background:var(--br);color:var(--bi);border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;margin:2px 0}
+.b.o{background:transparent;color:var(--br);border:1px solid var(--br)}
+.k{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;font-weight:700;margin-left:6px}
+.ok{background:var(--ok);color:var(--bi)}.wn{background:var(--wn);color:var(--bi)}.bd{background:var(--bd);color:var(--bi)}.mu{background:var(--mut);color:var(--bi)}
+.fl{padding-left:1.2em;margin:0}.fl li{margin:6px 0}
+details{border-top:1px solid var(--ln);padding:8px 0}summary{cursor:pointer;font-weight:600}
+.tl{list-style:none;padding:0;margin:8px 0 0;border-left:2px solid var(--ln)}.tl li{margin:0 0 8px 12px;font-size:.9rem;color:var(--mut)}
+.s{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.s div{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;text-align:center;font-size:.85rem;color:var(--mut)}.s b{font-size:1.5rem;color:var(--ink)}
+.v{display:none}.v.on{display:block}
+footer{color:var(--mut);font-size:.85rem;padding:18px 16px 28px}
+
+:root{box-sizing:border-box}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #7b4be8;outline-offset:2px}
+.w{max-width:1080px}
+header{background:#0c1442;color:#fff}
+header .hd{gap:10px 18px}
+.lg{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;margin-right:auto}
+.lg b{display:block;font-size:1.5rem;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.lg small{display:block;font-size:.68rem;color:#b9c3f0;max-width:210px;line-height:1.25}
+header nav a.on{background:rgba(255,255,255,.14)}
+header nav a.lm{background:#7b4be8;border-radius:10px}
+header nav a.lm.on{background:#6a3bd6}
+.hero{background:linear-gradient(115deg,#0c1442 0%,#1b2f9e 55%,#5b3fd1 100%);color:#fff}
+.hr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:34px;padding-bottom:34px}
+.ht{flex:1 1 360px;max-width:560px}
+.ht h1{font-size:clamp(3rem,9vw,5rem);line-height:1;margin:0;font-weight:800;letter-spacing:-.03em;font-style:italic}
+.ht h1 span,.ht h2 em{color:#b79cff}
+.ht h2{font-size:clamp(1.4rem,3.4vw,2rem);line-height:1.2;margin:.6em 0 .5em}
+.ht h2 em{font-style:normal}
+.sub{border-left:4px solid #7b4be8;padding-left:12px;color:#dfe5ff;margin:0 0 20px}
+.cta{display:inline-block;background:#7b4be8;color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 22px}
+.hp{flex:0 1 230px;text-align:center}
+.sl{font:italic 1.3rem/1.25 "Segoe Script","Brush Script MT",cursive;color:#e6e9ff;margin:0 0 10px;text-align:right}
+.ph{width:min(180px,60%);height:auto}
+.tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:22px 0}
+.ti{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;border-radius:14px;padding:16px;min-height:78px}
+.ti .ic{width:38px;height:38px;flex:none}
+.ti span{flex:1;font-size:.82rem;line-height:1.3}
+.ti b{display:block;font-size:1.02rem;margin-bottom:2px}
+.ti i{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;color:#1a1a1a;display:grid;place-items:center;font-style:normal;font-weight:800}
+.t1{background:#1f4fd8}.t2{background:#6c43d8}.t3{background:#0b7d6e}.t4{background:#a86d00}
+.ig{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:26px}
+.pn{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px}
+.pn p{margin:0 0 12px;font-size:.95rem}
+.pt{display:inline-flex;align-items:center;gap:8px;background:#14206b;color:#fff;border-radius:99px;padding:6px 18px 6px 8px;font-size:1.15rem;font-weight:800;margin:0 0 12px}
+.pt .ic{width:26px;height:26px;background:#fff;color:#14206b;border-radius:50%;padding:4px}
+.pl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;text-align:center;font-size:.8rem;font-weight:700}
+.pl>div{flex:1 1 70px}
+.pp{flex:none;color:var(--br);font-size:1.3rem}
+.ci{display:grid;place-items:center;border-radius:50%;flex:none}
+.pl .ci{width:52px;height:52px;margin:0 auto 4px;background:var(--soft);color:var(--br)}
+.ci .ic{width:26px;height:26px}
+.fi{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:12px;margin-bottom:10px}
+.fi .ci{width:46px;height:46px;color:#fff}
+.fi b{display:block}
+.fi span{font-size:.88rem;color:var(--mut)}
+.f1{background:rgba(31,79,216,.1)}.f1 .ci{background:#1f4fd8}
+.f2{background:rgba(108,67,216,.12)}.f2 .ci{background:#6c43d8}
+.f3{background:rgba(11,125,110,.12)}.f3 .ci{background:#0b7d6e}
+.ft{background:#0c1442;color:#e6e9ff;text-align:center;padding:16px;font:italic 1.1rem "Segoe Script","Brush Script MT",cursive;margin-top:10px}
+.at{display:block;max-width:100%;max-height:240px;border-radius:10px;border:1px solid var(--ln);margin:8px 0;cursor:zoom-in}
+.at.z{max-height:none;cursor:zoom-out}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="w hd">
+<a class="lg" href="#utama" aria-label="SpeKtur, laman utama"><svg viewBox="0 0 48 56" width="40" height="46" aria-hidden="true"><path d="M24 2 44 9v18c0 13-8 22-20 27C12 49 4 40 4 27V9z" fill="#1c2a78" stroke="#e6b422" stroke-width="3"/><path d="M12 20c5-2 9-1 12 2 3-3 7-4 12-2v16c-5-2-9-1-12 2-3-3-7-4-12-2z" fill="#fff"/><path d="M24 22v16" stroke="#1c2a78" stroke-width="2"/></svg><span><b>SpeKtur</b><small>Sistem Perlindungan &amp; Intervensi Sahsiah Terpadu</small></span></a>
+<nav><a href="#utama">Laman Utama</a><a href="#maklumat">Maklumat</a><a href="#statistik">Statistik</a><a href="#faq">Soalan Lazim</a><a class="lm" href="#panel">Log Masuk</a></nav>
+<button id="th" class="th" type="button" aria-label="Tukar mod cerah atau gelap">🌙 Mod Gelap</button>
+</div></header>
+<div id="cfg" class="n x" hidden style="border-radius:0;text-align:center;margin:0">Sistem belum disambungkan ke Firebase. Isi <b>FIREBASE_CONFIG</b> di bahagian atas skrip dalam fail ini.</div>
+<main>
+<section id="v-utama" class="v">
+<div class="hero"><div class="w hr">
+<div class="ht"><h1>Spe<span>K</span>tur</h1>
+<h2>Lapor dengan <em>Selamat</em>,<br>Bertindak dengan <em>Tepat</em></h2>
+<p class="sub">Platform digital untuk membendung dan menangani salah laku moral di sekolah.</p>
+<a class="cta" href="#aduan">Buat Aduan</a></div>
+<div class="hp"><p class="sl">Sekolah Selamat,<br>Murid Sejahtera</p><svg class="ph" viewBox="0 0 160 300" role="img" aria-label="Telefon pintar dengan butang Lapor"><rect x="4" y="4" width="152" height="292" rx="26" fill="#0a1033" stroke="#c9d3ff" stroke-width="4"/><rect x="58" y="12" width="44" height="8" rx="4" fill="#26307a"/><path d="M80 66 112 78v26c0 20-13 34-32 42C61 138 48 124 48 104V78z" fill="#1c2a78" stroke="#e6b422" stroke-width="3"/><path d="M62 94c7-2 13-1 18 3 5-4 11-5 18-3v22c-7-2-13-1-18 3-5-4-11-5-18-3z" fill="#fff"/><text x="80" y="182" text-anchor="middle" fill="#fff" font-size="20" font-weight="800">SpeKtur</text><rect x="36" y="220" width="88" height="34" rx="17" fill="#7b4be8"/><text x="80" y="242" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Lapor</text></svg></div>
+</div></div>
+<div class="w">
+<div class="tiles">
+<a class="ti t1" href="#aduan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h3l8 4V6L6 10z"/><path d="M17 9a4 4 0 0 1 0 6"/><path d="M6 14l1.5 6h3L9 15"/></svg><span><b>Buat Aduan</b>Laporkan salah laku secara sulit.</span><i>›</i></a>
+<a class="ti t2" href="#status"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span><b>Semak Status Aduan</b>Ketahui perkembangan aduan anda.</span><i>›</i></a>
+<a class="ti t3" href="#bantuan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-5-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15 12 20 12 20z"/></svg><span><b>Dapatkan Bantuan</b>Tempah sesi kaunseling secara sulit.</span><i>›</i></a>
+<a class="ti t4" href="#panel"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><circle cx="12" cy="10" r="2"/><path d="M8 16c1-2 2.2-2.6 4-2.6s3 .6 4 2.6"/></svg><span><b>Untuk Guru</b>Akses khas guru (disiplin, HEM, kaunseling).</span><i>›</i></a>
+</div>
+<div class="ig">
+<div class="pn"><h2 class="pt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Apa itu SpeKtur?</h2>
+<p><b>SpeKtur (Sistem Perlindungan &amp; Intervensi Sahsiah Terpadu)</b> ialah platform digital inovatif yang dibangunkan khas untuk membendung dan menangani isu salah laku moral yang berat, termasuk gejala bersekedudukan dan kegiatan tidak bermoral di peringkat sekolah menengah.</p>
+<p>Dicipta dengan konsep “Lapor dengan Selamat, Bertindak dengan Tepat”, SpeKtur menghubungkan maklumat secara terus dan serentak kepada 4 tonggak utama sekolah:</p>
+<div class="pl"><div><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M5 7h14M5 7l-2 6a3 3 0 0 0 4 0zM19 7l-2 6a3 3 0 0 0 4 0z"/></svg></span>Guru Disiplin</div><span class="pp">+</span><div><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.5 3-5.5 6-5.5s6 2 6 5.5M15 15c3 0 6 1.5 6 5"/></svg></span>PK HEM</div><span class="pp">+</span><div><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-5-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15 12 20 12 20z"/></svg></span>Unit Kaunseling</div><span class="pp">+</span><div><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4.5 3.5-7 7-7s7 2.5 7 7z"/></svg></span>Pengetua</div></div></div>
+<div class="pn"><h2 class="pt"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Kenapa SpeKtur Diperlukan?</h2>
+<div class="fi f1"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div><b>Kerahsiaan Terjamin (Whistleblower Protection)</b><span>Pelajar boleh melaporkan salah laku tanpa bimbang diugut atau dikenali oleh rakan sekelas, kerana identiti dilindungi sepenuhnya oleh sistem.</span></div></div>
+<div class="fi f2"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><div><b>Bebas Dari Aduan Palsu (Anti-Abuse Safeguard)</b><span>Sistem ini dilengkapi tapisan ketat oleh Guru Disiplin. Pelajar yang sengaja membuat aduan palsu atau berniat fitnah akan dikenakan tindakan disiplin serta-merta bagi mengekalkan integriti sistem.</span></div></div>
+<div class="fi f3"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-5-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15 12 20 12 20z"/></svg></span><div><b>Intervensi Menyeluruh (Disiplin + Kaunseling)</b><span>Bukan sekadar menghukum. Setiap kes yang sah akan melalui proses tindakan disiplin yang tegas berserta sesi kaunseling pemulihan sahsiah secara berterusan.</span></div></div>
+</div></div></div>
+</section>
+<div class="w">
+<section id="v-maklumat" class="v"><h1>Maklumat</h1><div class="c"><h2>Aliran Kerja</h2><ol class="fl">
+<li><b>Pengenalan murid</b> dengan nama penuh, kelas dan No. IC yang disahkan dengan rekod sekolah. Identiti pengadu dirahsiakan daripada murid lain.</li>
+<li><b>Borang berasaskan bukti</b>: kategori, tarikh, masa, lokasi dan butiran kejadian.</li>
+<li><b>Saringan Guru Disiplin (24 jam)</b>: Sah, Bukti tidak mencukupi atau Palsu.</li>
+<li><b>Intervensi dua hala</b>: Guru Disiplin + PK HEM siasat, UBK beri kaunseling, Pengetua menyokong dan memantau ringkasan kes.</li></ol></div>
+<div class="c"><h2>Peranan Setiap Pihak</h2><div class="fi f1"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M5 7h14M5 7l-2 6a3 3 0 0 0 4 0zM19 7l-2 6a3 3 0 0 0 4 0z"/></svg></span><div><b>Guru Disiplin</b><span>Menyaring setiap aduan dalam 24 jam, mengesahkan atau menolaknya, menyiasat kes yang sah dan menutup kes apabila selesai.</span></div></div><div class="fi f2"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.5 3-5.5 6-5.5s6 2 6 5.5M15 15c3 0 6 1.5 6 5"/></svg></span><div><b>PK HEM</b><span>Penyelaras kes yang sah: menghubungi ibu bapa atau penjaga, merekod langkah intervensi dan memohon kelulusan Pengetua untuk tindakan lanjut.</span></div></div><div class="fi f3"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-5-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15 12 20 12 20z"/></svg></span><div><b>Unit Bimbingan &amp; Kaunseling</b><span>Mengendalikan tempahan kaunseling murid dan menjadualkan sesi untuk murid dalam kes yang sah. Maklumat sesi bersifat sulit.</span></div></div><div class="fi f1"><span class="ci"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4.5 3.5-7 7-7s7 2.5 7 7z"/></svg></span><div><b>Pengetua</b><span>Memantau ringkasan serta kes yang lewat disaring, dan meluluskan atau meminta semakan semula bagi tindakan lanjut.</span></div></div></div></section>
+<section id="v-statistik" class="v"><h1>Statistik</h1><div id="stt" class="s"></div><div class="c"><h2>Aduan mengikut kategori</h2><ul id="cat" class="fl"></ul></div></section>
+<section id="v-faq" class="v"><h1>Soalan Lazim</h1><div class="c"><h2>Soalan Lazim &amp; Privasi</h2>
+<details><summary>Kenapa saya perlu beri nama, kelas dan IC?</summary><p>Untuk mengesahkan anda murid sekolah ini dan membolehkan guru mengesan aduan palsu. Maklumat ini tidak dipaparkan kepada murid lain.</p></details>
+<details><summary>Siapa nampak tempahan kaunseling saya?</summary><p>Hanya guru kaunseling. Guru Disiplin, PK HEM dan Pengetua hanya nampak jumlah tempahan, bukan nama atau catatan anda.</p></details>
+<details><summary>Siapa nampak identiti saya?</summary><p>Hanya Guru Disiplin dan PK HEM. UBK dan Pengetua melihat “Dirahsiakan”.</p></details>
+<details><summary>Bagaimana jika aduan saya tidak dapat dibuktikan?</summary><p>Jika dibuat dengan niat baik, tiada tindakan ke atas anda. Tindakan disiplin hanya untuk aduan yang disahkan palsu atau berniat jahat selepas semakan.</p></details>
+<details><summary>Boleh muat naik gambar atau video?</summary><p>Jangan muat naik imej atau video intim atau tidak senonoh. Terangkan dalam teks; guru akan mengumpul bukti mengikut prosedur.</p></details>
+<details><summary>Penafian &amp; Polisi Privasi</summary><p>Maklumat aduan hanya digunakan oleh pihak sekolah untuk tujuan siasatan dan bimbingan, dan tertakluk kepada PDPA 2010 serta polisi KPM dan sekolah.</p></details></div>
+</section>
+<section id="v-bantuan" class="v"><h1>Dapatkan Bantuan</h1>
+<div class="c"><h2>Tempah sesi dengan guru kaunseling</h2>
+<p>Ada masalah tetapi segan hendak bercakap berdepan? Isi borang ini dan guru kaunseling akan mengesahkan masa pertemuan. Tempahan ini sulit: hanya guru kaunseling yang nampak nama dan catatan anda.</p></div>
+<form id="bf" class="c">
+<label for="bn" style="margin-top:0">Nama penuh (seperti dalam kad pengenalan)</label><input id="bn" required autocomplete="off">
+<div class="r"><div><label for="bc">Kelas</label><select id="bc" required><option value="">Pilih kelas</option></select></div>
+<div><label for="bi">No. kad pengenalan (IC)</label><input id="bi" required inputmode="numeric" maxlength="14" autocomplete="off" placeholder="cth: 080512-10-1234" pattern="\d{6}-?\d{2}-?\d{4}"></div></div>
+<p class="m" style="font-size:.85rem;margin:6px 0 0">Maklumat ini disemak dengan rekod sekolah supaya hanya murid sekolah ini boleh membuat tempahan.</p>
+<div class="r"><div><label for="bt">Perkara yang ingin dibincangkan</label><select id="bt"></select></div>
+<div><label for="bd">Tarikh pilihan</label><input id="bd" type="date" required></div>
+<div><label for="bs">Waktu pilihan</label><select id="bs"><option>Waktu rehat</option><option>Selepas waktu sekolah</option><option>Mana-mana waktu</option></select></div></div>
+<label for="bo">Ceritakan secara ringkas (tidak wajib)</label><textarea id="bo" rows="3"></textarea>
+<label style="font-weight:400"><input id="bu" type="checkbox" style="width:auto"> Saya memerlukan bantuan dengan segera</label>
+<label style="font-weight:400"><input id="bg" type="checkbox" required style="width:auto"> Saya faham tempahan ini sulit dan hanya dilihat oleh guru kaunseling.</label>
+<p id="be" class="m" style="color:var(--bd);margin:8px 0 0" role="alert"></p>
+<p><button class="b">Hantar Tempahan</button></p></form>
+<div id="bx" class="c" hidden></div>
+<div class="c"><h2>Talian bantuan kebangsaan</h2><p><b>Talian Kasih 15999</b>: aduan keganasan dan penderaan kanak-kanak.<br><b>Befrienders KL 03-7627 2929</b>: sokongan emosi, 24 jam.</p></div></section>
+<section id="v-aduan" class="v"><h1>Aduan Baharu</h1>
+<form id="f" class="c">
+<div class="n x">⚠️ Aduan palsu atau berniat jahat boleh dikenakan tindakan disiplin. Dilarang memuat naik gambar atau video intim atau tidak senonoh.</div>
+<label for="rn">Nama penuh pengadu (seperti dalam kad pengenalan)</label><input id="rn" required autocomplete="off">
+<div class="r"><div><label for="rk">Kelas</label><select id="rk" required><option value="">Pilih kelas</option></select></div>
+<div><label for="ri">No. kad pengenalan (IC)</label><input id="ri" required inputmode="numeric" maxlength="14" autocomplete="off" placeholder="cth: 080512-10-1234" pattern="\d{6}-?\d{2}-?\d{4}"></div></div>
+<p class="m" style="font-size:.85rem;margin:6px 0 0">Maklumat ini disemak dengan rekod sekolah. Hanya Guru Disiplin dan PK HEM boleh melihatnya, untuk mengesan aduan palsu.</p>
+<div class="r"><div><label for="ct">Kategori</label><select id="ct"></select></div>
+<div><label for="dt">Tarikh kejadian</label><input id="dt" type="date" required></div>
+<div><label for="tm">Masa</label><input id="tm" type="time" required></div></div>
+<label for="lc">Lokasi</label><input id="lc" required placeholder="cth: Belakang blok C">
+<label for="wh">Murid terlibat (nama / kelas)</label><input id="wh" required>
+<label for="ds">Butiran kejadian (minimum 30 aksara)</label><textarea id="ds" rows="4" minlength="30" required></textarea>
+<label for="sk">Saksi (jika ada)</label><input id="sk">
+<label for="fl">Lampiran sokongan (pilihan; PDF maksimum 500 KB; bukan imej intim)</label><input id="fl" type="file" accept="image/*,.pdf">
+<label style="font-weight:400"><input id="ag" type="checkbox" required style="width:auto"> Saya mengaku maklumat ini benar dan faham aduan palsu boleh dikenakan tindakan disiplin.</label>
+<p id="fe" class="m" style="color:var(--bd);margin:8px 0 0" role="alert"></p>
+<p><button class="b">Hantar Aduan</button></p>
+</form>
+<div id="done" class="c" hidden></div></section>
+
+<section id="v-status" class="v"><h1>Semak Aduan</h1>
+<form id="tf" class="c"><label for="tid">No. Rujukan</label><div class="f"><input id="tid" required placeholder="cth: ESH-0003"><button class="b">Semak</button></div></form>
+<div id="tr"></div></section>
+
+<section id="v-panel" class="v"><h1>Panel Pegawai</h1>
+<form id="lf" class="c"><label for="ro" style="margin-top:0">Daftar masuk sebagai</label>
+<select id="ro"><option>Guru Disiplin</option><option>PK HEM</option><option>Unit Bimbingan &amp; Kaunseling</option><option>Pengetua</option></select>
+<label for="pw">Kata laluan</label><input id="pw" type="password" required autocomplete="off">
+<p id="le" class="m" style="color:var(--bd);margin:8px 0 0" role="alert"></p>
+<p><button class="b">Log masuk</button></p></form>
+<div id="pa" hidden>
+<div class="c"><b id="who"></b> <button id="lo" class="b o" type="button">Log keluar</button><p id="rd" class="m" style="margin:8px 0 0"></p></div>
+<div id="st" class="s"></div><div id="bkl"></div><div id="ls"></div>
+<div id="rs" class="c" hidden><h2>Senarai murid sekolah</h2>
+<p id="rsum" class="m"></p>
+<details><summary>Import atau kemas kini senarai murid</summary>
+<p class="m">Salin tiga lajur (Nama, Kelas, No. IC) dari Excel atau Google Sheets lalu tampal di bawah, atau pilih fail CSV. Baris tajuk boleh disertakan. <a href="#" id="tpl">Muat turun templat</a></p>
+<textarea id="rt" rows="5" placeholder="Ali bin Abu, 4 Amanah, 080512-10-1234"></textarea>
+<div class="r"><div><label for="rf">Atau pilih fail CSV</label><input id="rf" type="file" accept=".csv,.txt"></div>
+<div><label for="rmo">Cara import</label><select id="rmo"><option value="u">Tambah atau kemas kini murid</option><option value="g">Gantikan seluruh senarai (tahun baharu)</option></select></div></div>
+<p><button id="rvb" class="b" type="button">Semak</button> <button id="rcb" class="b ok" type="button" hidden>Sahkan import</button></p>
+<div id="rpv" class="n" hidden></div></details>
+<div class="r"><div><label for="rq">Cari</label><input id="rq" placeholder="Nama, kelas atau IC" autocomplete="off"></div>
+<div><label for="r1">Tingkatan</label><select id="r1"></select></div>
+<div><label for="r2">Kelas</label><select id="r2"></select></div></div>
+<div id="rl"></div></div>
+</div></section>
+
+</div>
+</main>
+<footer class="ft">SpeKtur – Bersama Membina Sekolah yang Lebih Bermoral</footer>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,doc,getDoc,setDoc,onSnapshot,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+/* LANGKAH 1: salin konfigurasi daripada Firebase Console (Project settings > Your apps > Web app) dan gantikan nilai di bawah. */
+const FIREBASE_CONFIG={apiKey:"AIzaSyBazIPwSxzt7j8DGqpSq8EC8BLRfbXIsQ8",authDomain:"spektur.firebaseapp.com",projectId:"spektur",appId:"1:68067728508:web:59984e50b2a2959be83df9"};
+/* LANGKAH 2: emel akaun pegawai (dicipta di Firebase Authentication). Mesti sama dengan fail firestore.rules. */
+const STAFF={"Guru Disiplin":"disiplin@spektur.my","PK HEM":"hem@spektur.my","Unit Bimbingan & Kaunseling":"kaunseling@spektur.my","Pengetua":"pengetua@spektur.my"};
+
+const $=i=>document.getElementById(i),
+esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m])),
+CAT=["Hubungan tidak bermoral / bersekedudukan","Buli","Merokok / vape","Vandalisme","Lain-lain"],
+ST={p:["Menunggu Pengesahan","wn"],v:["Sah – Intervensi Berjalan","ok"],u:["Bukti Tidak Mencukupi","mu"],m:["Aduan Palsu – Tindakan Disiplin","bd"],c:["Kes Selesai","mu"]},
+RO={"Guru Disiplin":"Saring setiap aduan dalam 24 jam, sahkan atau tolak, dan tutup kes yang selesai.","PK HEM":"Selaras kes yang sah: hubungi ibu bapa, rekod langkah intervensi dan mohon kelulusan Pengetua untuk tindakan lanjut.","Unit Bimbingan & Kaunseling":"Kendalikan tempahan kaunseling murid dan jadualkan sesi untuk kes yang sah. Maklumat murid bersifat sulit.","Pengetua":"Pantau ringkasan dan kes yang lewat, lulus atau minta semakan semula bagi tindakan lanjut."},
+MSG={v:"Disahkan Guru Disiplin; kes dikongsi dengan PK HEM, UBK dan Pengetua",u:"Bukti tidak mencukupi; pengadu bertindak suci hati, tiada tindakan ke atasnya",m:"Disahkan palsu atau berniat jahat; pengadu dirujuk untuk tindakan disiplin dan kaunseling",c:"Intervensi selesai; kes ditutup oleh Guru Disiplin"},
+fmt=d=>new Date(d).toLocaleString("ms-MY",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}),
+bg=s=>{const k=ST[s]||ST.p;return `<span class="k ${k[1]}">${k[0]}</span>`},
+tl=x=>`<ul class="tl">${x.g.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`,
+today=()=>new Date().toISOString().slice(0,10),
+R=document.documentElement,
+cur=()=>R.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),
+lab=()=>{$("th").textContent=cur()=="dark"?"☀️ Mod Cerah":"🌙 Mod Gelap"};
+
+window.$=$;
+const D=[],rid=p=>p+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[b%31]).join(""),
+key=o=>JSON.stringify(o,(k,v)=>v&&typeof v=="object"&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v),
+prevC=new Map(),prevM=new Map(),prevT=new Map(),
+cfgOk=!/ISI_DI_SINI/.test(JSON.stringify(FIREBASE_CONFIG)),
+stDoc=(o,t)=>t=="c"?{id:o.id,t:"c",s:o.s,g:o.g,c:o.c}:{id:o.id,t:"b",s:o.s,g:o.g,tp:o.tp};
+let db=null,auth=null,CL=[],PS=null,SB=0,gC=false,gM=false,unsub=[],queue=Promise.resolve(),pend=false;
+if(cfgOk){const app=initializeApp(FIREBASE_CONFIG);db=getFirestore(app);auth=getAuth(app)}else $("cfg").hidden=false;
+
+function sync(arr,idf,prev,col,t){if(!db||!ROLE)return;const cur=new Map(arr.map(o=>[idf(o),o])),ops=[];
+cur.forEach((o,id)=>{const k=key(o);if(prev.get(id)===k)return;prev.set(id,k);
+ops.push(b=>b.set(doc(db,col,id),col=="roster"?{...o,nn:norm(o.n),kn:norm(o.k)}:o));
+if(t)ops.push(b=>b.set(doc(db,"status",id),stDoc(o,t)))});
+[...prev.keys()].forEach(id=>{if(cur.has(id))return;prev.delete(id);ops.push(b=>b.delete(doc(db,col,id)));if(t)ops.push(b=>b.delete(doc(db,"status",id)))});
+if(!ops.length)return;
+queue=queue.then(async()=>{for(let i=0;i<ops.length;i+=400){const b=writeBatch(db);ops.slice(i,i+400).forEach(f=>f(b));await b.commit()}})
+.catch(e=>{console.warn("Simpan gagal:",e);$("rd").textContent="Perubahan tidak dapat disimpan ("+(e.code||"ralat")+"). Data dimuat semula daripada pelayan.";if(ROLE)start()})}
+const save=()=>sync(D,o=>o.id,prevC,"complaints","c"),
+saveT=()=>sync(T,o=>o.id,prevT,"bookings","b"),
+saveM=()=>{sync(M,o=>o.i,prevM,"roster",null);fillClasses();metaSync()};
+
+function metaSync(){if(!db||!ROLE)return;
+const cl=[...new Set(M.map(m=>m.k))].sort(cmp);
+if(gM&&key(cl)!==key(CL))setDoc(doc(db,"meta","classes"),{list:cl}).catch(()=>{});
+const n=s=>D.filter(d=>d.s==s).length,st={total:D.length,p:n("p"),v:n("v"),u:n("u"),m:n("m"),c:n("c"),tb:SB,cat:CAT.map((_,i)=>D.filter(d=>d.c==i).length)};
+if(gC&&key(st)!==key(PS))setDoc(doc(db,"meta","stats"),st).catch(()=>{})}
+
+const typing=()=>{const f=document.activeElement;return !!f&&/^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)&&["ls","bkl","rl"].some(i=>$(i).contains(f))},
+refresh=()=>{if(typing())pend=true;else panel()};
+document.addEventListener("focusout",()=>{if(pend)setTimeout(()=>{if(!typing()){pend=false;panel()}},60)});
+
+function stop(){unsub.forEach(f=>f());unsub=[];D.length=0;T.length=0;M=[];prevC.clear();prevM.clear();prevT.clear();gC=gM=false;SB=0}
+function start(){stop();
+const er=e=>{console.warn("Pendengar:",e.code||e);if(!gC)$("ls").innerHTML='<div class="c">Data tidak dapat dimuatkan ('+esc(e.code||"ralat")+'). Semak peraturan Firestore dan sambungan internet.</div>'};
+unsub.push(onSnapshot(collection(db,"complaints"),s=>{D.length=0;prevC.clear();s.forEach(d=>{const o=d.data();D.push(o);prevC.set(o.id,key(o))});gC=true;metaSync();refresh()},er));
+unsub.push(onSnapshot(collection(db,"roster"),s=>{M=s.docs.map(d=>d.data());prevM.clear();M.forEach(o=>prevM.set(o.i,key(o)));gM=true;fillClasses();metaSync();refresh()},er));
+unsub.push(onSnapshot(collection(db,"status"),s=>{SB=s.docs.filter(d=>d.id.startsWith("TMU-")).length;metaSync();refresh()},er));
+if(ROLE=="Unit Bimbingan & Kaunseling")unsub.push(onSnapshot(collection(db,"bookings"),s=>{T.length=0;prevT.clear();s.forEach(d=>{const o=d.data();T.push(o);prevT.set(o.id,key(o))});refresh()},er))}
+
+if(auth)onAuthStateChanged(auth,u=>{const r=u?Object.keys(STAFF).find(k=>STAFF[k]==u.email):null;
+if(u&&!r){signOut(auth);return}
+ROLE=r||null;if(ROLE)start();else stop();panel()});
+if(db){onSnapshot(doc(db,"meta","classes"),s=>{CL=s.exists()?(s.data().list||[]):[];fillClasses()},()=>{});
+onSnapshot(doc(db,"meta","stats"),s=>{PS=s.exists()?s.data():null;if(location.hash=="#statistik")stat()},()=>{})}
+
+try{const s=localStorage.getItem("th");if(s)R.dataset.theme=s}catch(e){}
+lab();
+$("th").onclick=()=>{const t=cur()=="dark"?"light":"dark";R.dataset.theme=t;try{localStorage.setItem("th",t)}catch(e){}lab()};
+
+$("ct").innerHTML=CAT.map((c,i)=>`<option value="${i}">${c}</option>`).join("");
+$("dt").value=today();
+
+function go(){const h=location.hash.slice(1),v=["utama","maklumat","statistik","faq","aduan","status","bantuan","panel"].includes(h)?h:"utama";
+document.querySelectorAll(".v").forEach(e=>e.classList.toggle("on",e.id=="v-"+v));
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash=="#"+v));
+if(v=="panel")panel();if(v=="statistik")stat()}
+
+function stat(){const p=PS||{total:0,p:0,v:0,u:0,m:0,c:0,tb:0,cat:[]};
+$("stt").innerHTML=[["Jumlah aduan",p.total],["Menunggu",p.p],["Sah",p.v],["Tidak cukup bukti",p.u],["Palsu",p.m],["Selesai",p.c],["Tempahan kaunseling",p.tb]].map(a=>`<div><b>${Number(a[1])||0}</b><br>${a[0]}</div>`).join("");
+$("cat").innerHTML=CAT.map((c,i)=>`<li>${c}: <b>${Number((p.cat||[])[i])||0}</b></li>`).join("")}
+
+let ROLE=null,M=[];
+const digits=s=>String(s).replace(/\D/g,""),
+norm=s=>String(s).trim().replace(/\s+/g," ").toLowerCase(),
+mask=i=>"******-**-"+digits(i).slice(-4);
+
+const att=x=>x.at.t.startsWith("image/")?`<img class="at" src="${esc(x.at.u)}" alt="Lampiran aduan ${esc(x.id)}">`:`<p><button class="b o" type="button" data-f="${esc(x.id)}">Buka lampiran PDF (${esc(x.at.n)})</button></p>`,
+prep=f=>new Promise((ok,no)=>{
+if(f.type=="application/pdf"){if(f.size>5e5)return no(new Error("PDF terlalu besar (maksimum 500 KB)."));
+const r=new FileReader();r.onload=()=>ok({n:f.name,t:f.type,u:r.result});r.onerror=()=>no(new Error("Fail tidak dapat dibaca."));r.readAsDataURL(f);return}
+if(!f.type.startsWith("image/"))return no(new Error("Hanya gambar atau PDF dibenarkan."));
+const u=URL.createObjectURL(f),im=new Image();
+im.onload=()=>{const s=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement("canvas"),g=c.getContext("2d");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok({n:f.name,t:"image/jpeg",u:c.toDataURL("image/jpeg",.75)})};
+im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("Gambar tidak dapat dibaca."))};im.src=u});
+
+let T=[];
+const TOP=["Tekanan atau emosi","Keluarga","Rakan sebaya atau buli","Pelajaran","Hubungan atau tingkah laku","Lain-lain"],
+SH={"Guru Disiplin":"Guru Disiplin","PK HEM":"PK HEM","Unit Bimbingan & Kaunseling":"UBK","Pengetua":"Pengetua"},
+PERM={"Guru Disiplin":"vumcd","PK HEM":"rq","Unit Bimbingan & Kaunseling":"r","Pengetua":"ls"},
+LG={"PK HEM":["Ibu bapa atau penjaga dihubungi","Perjumpaan dengan murid terlibat","Tindakan disiplin dilaksanakan","Pemantauan berkala dimulakan"],"Unit Bimbingan & Kaunseling":["Sesi kaunseling dijadualkan","Sesi kaunseling selesai","Dirujuk kepada pakar luar"]},
+bb=s=>{const k={p:["Menunggu Pengesahan","wn"],k:["Disahkan","ok"],x:["Selesai","mu"]}[s]||["Tidak diketahui","mu"];return `<span class="k ${k[1]}">${k[0]}</span>`},
+vact=x=>{const i=esc(x.id),ap=x.ap=="m"?"Menunggu kelulusan Pengetua":x.ap=="l"?"Diluluskan Pengetua":x.ap=="s"?"Diminta semakan semula oleh Pengetua":"";
+let h=ap?`<p class="m">Kelulusan Pengetua: <b>${ap}</b></p>`:"";
+if(ROLE=="Guru Disiplin")h+=`<p><button class="b" data-i="${i}" data-a="c">Tandakan kes selesai</button></p>`;
+else if(LG[ROLE])h+=`<p><select style="width:auto">${LG[ROLE].map(o=>`<option>${o}</option>`).join("")}</select> <button class="b o" data-i="${i}" data-a="r">Rekod langkah</button>${ROLE=="PK HEM"&&x.ap!="m"&&x.ap!="l"?` <button class="b" data-i="${i}" data-a="q">Mohon kelulusan Pengetua</button>`:""}</p>`;
+else if(ROLE=="Pengetua"&&x.ap=="m")h+=`<p><button class="b ok" data-i="${i}" data-a="l">Luluskan</button> <button class="b" data-i="${i}" data-a="s">Minta semakan semula</button></p>`;
+return h};
+
+function bookings(){const e=$("bkl");if(ROLE!="Unit Bimbingan & Kaunseling"){e.innerHTML="";return}
+e.innerHTML="<h2>Tempahan Kaunseling</h2>"+(T.length?T.slice().sort((a,b)=>(b.ur-a.ur)||(b.ts-a.ts)).map(t=>{const i=esc(t.id);
+const act=t.s=="p"?`<div class="r"><div><label>Tarikh</label><input type="date" value="${esc(t.dt)}"></div><div><label>Masa</label><input type="time" value="10:00"></div><div><label>Tempat</label><input value="Bilik Bimbingan &amp; Kaunseling"></div></div><p><button class="b ok" data-t="${i}" data-c="k">Sahkan masa</button></p>`:t.s=="k"?`<p><button class="b" data-t="${i}" data-c="x">Tandakan selesai</button></p>`:`<p><button class="b o" data-t="${i}" data-c="z">Buang rekod</button></p>`;
+return `<div class="c"><b>${i}</b>${bb(t.s)}${t.ur?'<span class="k bd">Segera</span>':""}<p><b>${TOP[t.tp]}</b> · pilihan: ${esc(t.dt)}, ${esc(t.sl)}</p>${t.nt?`<p>${esc(t.nt)}</p>`:""}<p class="m">Murid: ${esc(t.rp)}</p>${tl(t)}${act}</div>`}).join(""):`<div class="c">Belum ada tempahan.</div>`)}
+
+const tg=k=>{const m=String(k).match(/[1-5]/);return m?+m[0]:0},
+cmp=(a,b)=>String(a).localeCompare(String(b),"ms"),
+csv=(l,d)=>{const o=[];let c="",q=false;for(const ch of l){if(ch=='"')q=!q;else if(ch==d&&!q){o.push(c.trim());c=""}else c+=ch}o.push(c.trim());return o},
+RF={q:"",t:"",k:"",n:50,ed:""},
+fl=()=>{const q=norm(RF.q),qd=digits(RF.q);return M.filter(m=>(RF.t===""||String(tg(m.k))==RF.t)&&(RF.k===""||norm(m.k)==norm(RF.k))&&(!q||norm(m.n).includes(q)||norm(m.k).includes(q)||(qd.length>=4&&digits(m.i).includes(qd)))).sort((a,b)=>cmp(a.k,b.k)||cmp(a.n,b.n))};
+let PEND=null;
+
+function fillClasses(){const g={};CL.forEach(k=>{const t=tg(k);(g[t]=g[t]||[]).push(k)});
+const h=Object.keys(g).sort().map(t=>`<optgroup label="${t=="0"?"Lain-lain":"Tingkatan "+t}">${g[t].sort(cmp).map(k=>`<option>${esc(k)}</option>`).join("")}</optgroup>`).join("");
+["rk","bc"].forEach(id=>{const e=$(id),v=e.value;e.innerHTML='<option value="">Pilih kelas</option>'+h;e.value=v;if(e.selectedIndex<0)e.selectedIndex=0})}
+
+function rl2(){const L=fl(),show=L.slice(0,RF.n),cnt=t=>M.filter(m=>tg(m.k)==t).length;
+$("rsum").textContent=M.length?M.length+" murid · "+[1,2,3,4,5].map(t=>"T"+t+": "+cnt(t)).join(" · ")+(cnt(0)?" · Lain-lain: "+cnt(0):""):"Belum ada murid dalam senarai.";
+$("rl").innerHTML=`<p class="m">${L.length} murid dalam tapisan${L.length?` <button class="b o" type="button" data-z="1">Buang semua dalam tapisan</button>`:""}</p>`+show.map(m=>RF.ed==m.i?`<div class="c"><label style="margin-top:0">Nama</label><input value="${esc(m.n)}"><div class="r"><div><label>Kelas</label><input value="${esc(m.k)}"></div><div><label>No. IC</label><input value="${esc(m.i)}" maxlength="14"></div></div><p class="m" style="color:var(--bd);margin:6px 0 0" role="alert"></p><p><button class="b ok" type="button" data-s="${m.i}">Simpan</button> <button class="b o" type="button" data-x="1">Batal</button></p></div>`:`<p class="m" style="border-top:1px solid var(--ln);padding-top:8px;margin:8px 0 0"><b>${esc(m.n)}</b> · ${esc(m.k)} · ${mask(m.i)} · Amaran: ${m.x||0}${m.b?" · <b>Disekat</b>":""}<br><button class="b o" type="button" data-e="${m.i}">Edit</button> <button class="b o" type="button" data-u="${m.i}">${m.b?"Buka sekatan":"Sekat"}</button> <button class="b o" type="button" data-r="${m.i}">Buang</button></p>`).join("")+(L.length>RF.n?`<p><button class="b o" type="button" data-more="1">Tunjuk ${Math.min(50,L.length-RF.n)} lagi</button></p>`:"")}
+
+function roster(){const ts=[["","Semua"],["1","Tingkatan 1"],["2","Tingkatan 2"],["3","Tingkatan 3"],["4","Tingkatan 4"],["5","Tingkatan 5"],["0","Lain-lain"]];
+$("r1").innerHTML=ts.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join("");$("r1").value=RF.t;
+const ks=[...new Set(M.filter(m=>RF.t===""||String(tg(m.k))==RF.t).map(m=>m.k))].sort(cmp);
+if(RF.k&&!ks.includes(RF.k))RF.k="";
+$("r2").innerHTML='<option value="">Semua kelas</option>'+ks.map(k=>`<option>${esc(k)}</option>`).join("");$("r2").value=RF.k;
+rl2()}
+
+function parse(txt){const ok=[],bad=[],seen=new Set();
+txt.split(/\r?\n/).forEach((l,i)=>{if(!l.trim())return;
+let p=csv(l,l.includes("\t")?"\t":l.includes(";")?";":",");
+if(p.length==4)p=[p[0],p[1]+" "+p[2],p[3]];
+const ic=digits(p[p.length-1]||"");
+if(i==0&&ic.length!=12&&/nama/i.test(p[0]))return;
+if(p.length!=3||!p[0]||!p[1])return void bad.push([i+1,"lajur tidak lengkap"]);
+if(ic.length!=12)return void bad.push([i+1,"No. IC bukan 12 digit"]);
+if(seen.has(ic))return void bad.push([i+1,"IC berulang dalam fail"]);
+seen.add(ic);ok.push({n:p[0].replace(/\s+/g," "),k:p[1].replace(/\s+/g," "),i:ic})});
+return{ok,bad}}
+
+function panel(){$("lf").hidden=!!ROLE;$("pa").hidden=!ROLE;if(!ROLE)return;if(!gC){$("who").textContent="Log masuk sebagai "+ROLE;$("st").innerHTML="";$("bkl").innerHTML="";$("ls").innerHTML='<div class="c">Memuatkan data…</div>';return}
+const gd=ROLE=="Guru Disiplin",see=gd||ROLE=="PK HEM",n=s=>D.filter(d=>d.s==s).length;
+$("who").textContent="Log masuk sebagai "+ROLE;$("rd").textContent=RO[ROLE];$("rs").hidden=false;
+$("st").innerHTML=[["Jumlah",D.length],["Menunggu",n("p")],["Sah",n("v")],["Tidak cukup bukti",n("u")],["Palsu",n("m")],["Selesai",n("c")],["Tempahan kaunseling",SB],["Lewat 24 jam",D.filter(d=>d.s=="p"&&d.ts&&Date.now()-d.ts>864e5).length],["Menunggu kelulusan",D.filter(d=>d.ap=="m").length]].map(a=>`<div><b>${a[1]}</b><br>${a[0]}</div>`).join("");
+bookings();
+$("ls").innerHTML=D.length?D.slice().reverse().map(x=>`<div class="c"><b>${esc(x.id)}</b>${bg(x.s)}<p><b>${CAT[x.c]}</b> · ${esc(x.dt)} ${esc(x.tm)} · ${esc(x.lc)}</p><p>${esc(x.ds)}</p>${x.at?att(x):""}<p class="m">Murid terlibat: ${esc(x.wh)} · Pengadu: ${see?esc(x.rp)+(x.ri?" · IC "+mask(x.ri):""):"🔒 Dirahsiakan"}</p>${tl(x)}${x.s=="p"?(gd?`<p><button class="b ok" data-i="${esc(x.id)}" data-a="v">Sah – mulakan intervensi</button> <button class="b" data-i="${esc(x.id)}" data-a="u">Bukti tidak mencukupi</button> <button class="b bd" data-i="${esc(x.id)}" data-a="m">Palsu / berniat jahat</button></p>`:`<p class="m">Menunggu saringan Guru Disiplin.</p>`):x.s=="v"?`<p class="m">✔ Kes dikongsi dengan PK HEM, UBK dan Pengetua.</p>${vact(x)}`:gd?`<p><button class="b o" data-i="${esc(x.id)}" data-a="d">Buang kes</button></p>`:""}</div>`).join(""):`<div class="c">Belum ada aduan diterima.</div>`;
+roster()}
+
+$("f").onsubmit=async e=>{e.preventDefault();const f=e.target,er=t=>{$("fe").textContent=t},n=$("rn").value,k=$("rk").value,ic=digits($("ri").value);
+if(!db)return er("Sistem belum disambungkan ke Firebase.");
+if(ic.length!=12)return er("No. IC mesti 12 digit.");
+if(!CL.length)return er("Aduan belum boleh diterima kerana senarai murid belum disediakan oleh sekolah.");
+const sb=f.querySelector("button.b");sb.disabled=true;er("");
+let at=null;const fl=$("fl").files[0];
+if(fl){try{at=await prep(fl)}catch(x){sb.disabled=false;return er(x.message)}if(at.u.length>8e5){sb.disabled=false;return er("Lampiran terlalu besar. Cuba fail yang lebih kecil.")}}
+const id=rid("ESH-"),r={id,c:+$("ct").value,dt:$("dt").value,tm:$("tm").value,lc:$("lc").value,wh:$("wh").value,ds:$("ds").value,rp:n.trim()+", "+k,ri:ic,nn:norm(n),kn:norm(k),ts:Date.now(),s:"p",g:[fmt(Date.now())+" – Aduan diterima"]};
+if(at)r.at=at;
+try{const b=writeBatch(db);b.set(doc(db,"complaints",id),r);b.set(doc(db,"status",id),stDoc(r,"c"));await b.commit()}
+catch(x){sb.disabled=false;return er(x.code=="permission-denied"?"Nama, kelas dan No. IC tidak sepadan dengan rekod sekolah, atau anda disekat daripada menghantar aduan.":"Aduan tidak dapat dihantar. Semak sambungan internet dan cuba lagi.")}
+f.reset();$("dt").value=today();f.hidden=true;sb.disabled=false;$("done").hidden=false;
+$("done").innerHTML=`<h2>✅ Aduan diterima</h2><p>No. Rujukan anda: <b>${id}</b>. Simpan nombor ini untuk menyemak status. Guru Disiplin akan menyaring aduan dalam 24 jam. Identiti anda dirahsiakan daripada murid lain.</p><a class="b" href="#status" onclick="$('tid').value='${id}'">Semak status</a> <button class="b o" onclick="$('f').hidden=false;$('done').hidden=true">Hantar aduan lain</button>`};
+
+$("tf").onsubmit=async e=>{e.preventDefault();const q=$("tid").value.trim().toUpperCase();let s=null;
+if(db&&/^(ESH|TMU)-[A-Z0-9]{6}$/.test(q)){try{const d=await getDoc(doc(db,"status",q));if(d.exists())s=d.data()}catch(x){}}
+$("tr").innerHTML=s&&Array.isArray(s.g)?`<div class="c"><b>${esc(s.id)}</b>${s.t=="b"?bb(s.s):bg(s.s)}<p class="m">${s.t=="b"?"Tempahan kaunseling · "+esc(TOP[s.tp]||""):esc(CAT[s.c]||"")}</p>${tl(s)}</div>`:`<div class="c">Tiada rekod untuk No. Rujukan ini.</div>`};
+
+$("lf").onsubmit=async e=>{e.preventDefault();const er=t=>{$("le").textContent=t};
+if(!auth)return er("Sistem belum disambungkan ke Firebase.");
+try{await signInWithEmailAndPassword(auth,STAFF[$("ro").value],$("pw").value);er("");$("pw").value=""}catch(x){er("Kata laluan salah atau akaun belum dicipta.")}};
+$("lo").onclick=()=>{if(auth)signOut(auth)};
+
+$("ls").onclick=e=>{const im=e.target.closest("img.at");if(im){im.classList.toggle("z");return}
+const pf=e.target.closest("button[data-f]");
+if(pf){const q=D.find(d=>d.id==pf.dataset.f);if(q&&q.at&&/^data:application\/pdf;base64,/.test(q.at.u)){const s=atob(q.at.u.split(",")[1]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);window.open(URL.createObjectURL(new Blob([a],{type:"application/pdf"})))}return}
+const b=e.target.closest("button[data-a]");if(!b||!ROLE)return;const a=b.dataset.a,x=D.find(d=>d.id==b.dataset.i);if(!x||!(PERM[ROLE]||"").includes(a))return;
+const lg=t=>{x.g.push(fmt(Date.now())+" – "+t);save()};
+if(a=="d"){if("umc".includes(x.s)&&confirm("Buang kes "+x.id+" secara kekal?")){D.splice(D.indexOf(x),1);save()}}
+else if(a=="r"){if(x.s=="v")lg(SH[ROLE]+": "+b.parentNode.querySelector("select").value)}
+else if(a=="q"){if(x.s=="v"&&x.ap!="m"&&x.ap!="l"){x.ap="m";lg("PK HEM: Mohon kelulusan Pengetua untuk tindakan lanjut")}}
+else if(a=="l"||a=="s"){if(x.s=="v"&&x.ap=="m"){x.ap=a;lg(a=="l"?"Pengetua: Tindakan lanjut diluluskan":"Pengetua: Diminta semakan semula")}}
+else if(MSG[a]&&(a=="c"?x.s=="v":x.s=="p")){x.s=a;lg(MSG[a]);if(a=="m"){const m=M.find(s=>digits(s.i)==x.ri);if(m){m.x=(m.x||0)+1;if(m.x>=2)m.b=true;saveM()}}}
+panel()};
+
+$("tpl").onclick=e=>{e.preventDefault();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeffNama,Kelas,No. IC\nAli bin Abu,4 Amanah,080512-10-1234\n"],{type:"text/csv"}));a.download="templat-senarai-murid.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$("rf").onchange=()=>{const f=$("rf").files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("rt").value=String(r.result).replace(/^\ufeff/,"");$("rf").value="";$("rvb").click()};r.readAsText(f)};
+$("rvb").onclick=()=>{const r=parse($("rt").value),by=new Map(M.map(m=>[digits(m.i),m])),g=$("rmo").value=="g",ns=new Set(r.ok.map(x=>x.i));
+let nw=0,up=0;r.ok.forEach(x=>by.has(x.i)?up++:nw++);const rem=g?M.filter(m=>!ns.has(digits(m.i))).length:0;
+PEND=r.ok.length?r.ok:null;$("rcb").hidden=!PEND;$("rpv").hidden=false;
+$("rpv").innerHTML=`<b>${r.ok.length} baris sah</b> (${nw} baharu, ${up} dikemas kini)${g?`; ${rem} murid sedia ada akan dibuang`:""}. ${r.bad.length} baris tidak sah${r.bad.length?":<br>"+r.bad.slice(0,8).map(x=>"Baris "+x[0]+": "+x[1]).join("<br>")+(r.bad.length>8?"<br>…":""):"."}`};
+$("rcb").onclick=()=>{if(!PEND||!ROLE)return;const g=$("rmo").value=="g",by=new Map(M.map(m=>[digits(m.i),m])),ns=new Set(PEND.map(x=>x.i)),rem=g?M.filter(m=>!ns.has(digits(m.i))).length:0;
+if(g&&rem&&!confirm("Gantikan seluruh senarai? "+rem+" murid sedia ada akan dibuang."))return;
+if(g)M=M.filter(m=>ns.has(digits(m.i)));
+let nw=0,up=0;PEND.forEach(x=>{const m=by.get(x.i);if(m){m.n=x.n;m.k=x.k;up++}else{M.push({n:x.n,k:x.k,i:x.i,x:0,b:false});nw++}});
+saveM();PEND=null;$("rt").value="";$("rcb").hidden=true;$("rpv").textContent="Import selesai: "+nw+" murid baharu, "+up+" dikemas kini"+(rem?", "+rem+" dibuang":"")+".";roster()};
+const stale=()=>{PEND=null;$("rcb").hidden=true;$("rpv").hidden=true};
+$("rt").oninput=stale;$("rmo").onchange=stale;
+$("rq").oninput=()=>{RF.q=$("rq").value;RF.n=50;rl2()};
+$("r1").onchange=()=>{RF.t=$("r1").value;RF.k="";RF.n=50;roster()};
+$("r2").onchange=()=>{RF.k=$("r2").value;RF.n=50;rl2()};
+$("rl").onclick=e=>{if(!ROLE)return;const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.more){RF.n+=50;return rl2()}
+if(d.x){RF.ed="";return rl2()}
+if(d.e){RF.ed=d.e;return rl2()}
+if(d.s){const c=b.closest(".c"),q=c.querySelectorAll("input"),n=q[0].value.trim().replace(/\s+/g," "),k=q[1].value.trim().replace(/\s+/g," "),i=digits(q[2].value),m=M.find(s=>digits(s.i)==d.s),er=c.querySelector("[role=alert]");
+if(!m)return;if(!n||!k)return void(er.textContent="Nama dan kelas wajib diisi.");if(i.length!=12)return void(er.textContent="No. IC mesti 12 digit.");
+if(i!=d.s&&M.some(s=>digits(s.i)==i))return void(er.textContent="No. IC ini sudah ada dalam senarai.");
+if(i!=d.s){D.forEach(x=>{if(x.ri==d.s)x.ri=i});T.forEach(x=>{if(x.ri==d.s)x.ri=i});save();saveT()}
+m.n=n;m.k=k;m.i=i;RF.ed="";saveM();return roster()}
+if(d.u){const m=M.find(s=>digits(s.i)==d.u);if(m){m.b=!m.b;if(!m.b)m.x=0;saveM();rl2()}return}
+if(d.r){const m=M.find(s=>digits(s.i)==d.r);if(m&&confirm("Buang "+m.n+" daripada senarai murid?")){M=M.filter(s=>s!==m);saveM();roster()}return}
+if(d.z){const L=fl();if(!L.length)return;
+if(L.length==M.length){if(prompt("Ini akan membuang SEMUA "+M.length+" murid. Taip PADAM untuk teruskan.")!=="PADAM")return}
+else if(!confirm("Buang "+L.length+" murid dalam tapisan ini?"))return;
+const s=new Set(L.map(m=>digits(m.i)));M=M.filter(m=>!s.has(digits(m.i)));saveM();roster()}};
+fillClasses();
+
+$("bt").innerHTML=TOP.map((c,i)=>`<option value="${i}">${c}</option>`).join("");
+$("bd").value=today();$("bd").min=today();
+
+$("bf").onsubmit=async e=>{e.preventDefault();const f=e.target,er=t=>{$("be").textContent=t},n=$("bn").value,k=$("bc").value,ic=digits($("bi").value);
+if(!db)return er("Sistem belum disambungkan ke Firebase.");
+if(ic.length!=12)return er("No. IC mesti 12 digit.");
+if(!CL.length)return er("Tempahan belum boleh diterima kerana senarai murid belum disediakan oleh sekolah.");
+const sb=f.querySelector("button.b");sb.disabled=true;er("");
+const id=rid("TMU-"),ur=$("bu").checked,r={id,tp:+$("bt").value,dt:$("bd").value,sl:$("bs").value,ur,nt:$("bo").value.trim(),rp:n.trim()+", "+k,ri:ic,nn:norm(n),kn:norm(k),ts:Date.now(),s:"p",g:[fmt(Date.now())+" – Tempahan diterima"]};
+try{const b=writeBatch(db);b.set(doc(db,"bookings",id),r);b.set(doc(db,"status",id),stDoc(r,"b"));await b.commit()}
+catch(x){sb.disabled=false;return er(x.code=="permission-denied"?"Nama, kelas dan No. IC tidak sepadan dengan rekod sekolah.":"Tempahan tidak dapat dihantar. Semak sambungan internet dan cuba lagi.")}
+f.reset();$("bd").value=today();f.hidden=true;sb.disabled=false;$("bx").hidden=false;
+$("bx").innerHTML=`<h2>✅ Tempahan diterima</h2><p>No. Rujukan anda: <b>${id}</b>. Guru kaunseling akan mengesahkan masa pertemuan. Semak status dengan nombor ini di halaman Semak Aduan. Maklumat anda sulit.</p>${ur?"<p>Anda menandakan perlukan bantuan segera. Jika anda rasa tidak selamat sekarang, beritahu guru yang berhampiran atau hubungi Talian Kasih 15999.</p>":""}<a class="b" href="#status" onclick="$('tid').value='${id}'">Semak status</a> <button class="b o" onclick="$('bf').hidden=false;$('bx').hidden=true">Buat tempahan lain</button>`};
+
+$("bkl").onclick=e=>{const b=e.target.closest("button[data-c]");if(!b||ROLE!="Unit Bimbingan & Kaunseling")return;const t=T.find(d=>d.id==b.dataset.t),c=b.dataset.c;if(!t)return;
+if(c=="z"){if(t.s=="x"&&confirm("Buang rekod "+t.id+" secara kekal?")){T.splice(T.indexOf(t),1);saveT();panel()}return}
+if(c=="k"&&t.s=="p"){const q=b.closest(".c").querySelectorAll("input"),d=q[0].value,m=q[1].value,p=q[2].value.trim()||"Bilik Bimbingan & Kaunseling";if(!d||!m)return;t.s="k";t.g.push(fmt(Date.now())+" – Disahkan: "+d+", "+m+" di "+p)}
+else if(c=="x"&&t.s=="k"){t.s="x";t.g.push(fmt(Date.now())+" – Sesi selesai")}else return;
+saveT();panel()};
+
+addEventListener("hashchange",go);go();
+
+</script>
+</body>
+</html>

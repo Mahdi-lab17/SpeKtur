@@ -94,6 +94,9 @@ header nav a.lm.on{background:#6a3bd6}
 .ft{background:#0c1442;color:#e6e9ff;text-align:center;padding:16px;font:italic 1.1rem "Segoe Script","Brush Script MT",cursive;margin-top:10px}
 .at{display:block;max-width:100%;max-height:240px;border-radius:10px;border:1px solid var(--ln);margin:8px 0;cursor:zoom-in}
 .at.z{max-height:none;cursor:zoom-out}
+.s button{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;text-align:center;font:inherit;font-size:.85rem;color:var(--mut);cursor:pointer}
+.s button b{display:block;font-size:1.5rem;color:var(--ink)}
+.s button.on{border-color:var(--br);box-shadow:0 0 0 2px var(--br)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -198,7 +201,7 @@ header nav a.lm.on{background:#6a3bd6}
 <p><button class="b">Log masuk</button></p></form>
 <div id="pa" hidden>
 <div class="c"><b id="who"></b> <button id="lo" class="b o" type="button">Log keluar</button><p id="rd" class="m" style="margin:8px 0 0"></p></div>
-<div id="st" class="s"></div><div id="bkl"></div><div id="ls"></div>
+<div id="st" class="s"></div><p id="hint" class="m"></p><div id="bkl"></div><div id="ls"></div>
 <div id="rs" class="c" hidden><h2>Senarai murid sekolah</h2>
 <p id="rsum" class="m"></p>
 <details><summary>Import atau kemas kini senarai murid</summary>
@@ -232,7 +235,7 @@ esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&
 CAT=["Hubungan tidak bermoral / bersekedudukan","Buli","Merokok / vape","Vandalisme","Lain-lain"],
 ST={p:["Menunggu Pengesahan","wn"],v:["Sah – Intervensi Berjalan","ok"],u:["Bukti Tidak Mencukupi","mu"],m:["Aduan Palsu – Tindakan Disiplin","bd"],c:["Kes Selesai","mu"]},
 RO={"Guru Disiplin":"Saring setiap aduan dalam 24 jam, sahkan atau tolak, dan tutup kes yang selesai.","PK HEM":"Selaras kes yang sah: hubungi ibu bapa, rekod langkah intervensi dan mohon kelulusan Pengetua untuk tindakan lanjut.","Unit Bimbingan & Kaunseling":"Kendalikan tempahan kaunseling murid dan jadualkan sesi untuk kes yang sah. Maklumat murid bersifat sulit.","Pengetua":"Pantau ringkasan dan kes yang lewat, lulus atau minta semakan semula bagi tindakan lanjut."},
-MSG={v:"Disahkan Guru Disiplin; kes dikongsi dengan PK HEM, UBK dan Pengetua",u:"Bukti tidak mencukupi; pengadu bertindak suci hati, tiada tindakan ke atasnya",m:"Disahkan palsu atau berniat jahat; pengadu dirujuk untuk tindakan disiplin dan kaunseling",c:"Intervensi selesai; kes ditutup oleh Guru Disiplin"},
+MSG={v:"Disahkan Guru Disiplin; kes dikongsi dengan PK HEM, UBK dan Pengetua",u:"Bukti tidak mencukupi; pengadu bertindak dengan tiada unsur penipuan, tiada tindakan disiplin ke atasnya",m:"Disahkan palsu atau berniat jahat; pengadu dirujuk untuk tindakan disiplin dan kaunseling",c:"Intervensi selesai; kes ditutup oleh Guru Disiplin"},
 fmt=d=>new Date(d).toLocaleString("ms-MY",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}),
 bg=s=>{const k=ST[s]||ST.p;return `<span class="k ${k[1]}">${k[0]}</span>`},
 tl=x=>`<ul class="tl">${x.g.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`,
@@ -246,7 +249,14 @@ const D=[],rid=p=>p+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>"ABC
 key=o=>JSON.stringify(o,(k,v)=>v&&typeof v=="object"&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v),
 prevC=new Map(),prevM=new Map(),prevT=new Map(),
 cfgOk=!/ISI_DI_SINI/.test(JSON.stringify(FIREBASE_CONFIG)),
-stDoc=(o,t)=>t=="c"?{id:o.id,t:"c",s:o.s,g:o.g,c:o.c}:{id:o.id,t:"b",s:o.s,g:o.g,tp:o.tp};
+lateF=d=>d.s=="p"&&d.ts&&Date.now()-d.ts>864e5,
+stDoc=(o,t)=>t=="c"?{id:o.id,t:"c",s:o.s,g:o.g.filter(l=>!/ – (PK HEM|UBK|Pengetua): /.test(l)),c:o.c}:{id:o.id,t:"b",s:o.s,g:o.g,tp:o.tp};
+const FN={p:"Menunggu",v:"Sah",u:"Tidak cukup bukti",m:"Palsu",c:"Selesai",late:"Lewat 24 jam",ap:"Menunggu kelulusan"},
+FL={"":()=>true,p:d=>d.s=="p",v:d=>d.s=="v",u:d=>d.s=="u",m:d=>d.s=="m",c:d=>d.s=="c",late:lateF,ap:d=>d.ap=="m"},
+HINT={"Guru Disiplin":"Tekan kotak Menunggu untuk melihat aduan yang perlu disaring.","PK HEM":"Tekan kotak Sah untuk melihat kes yang memerlukan intervensi. Pada setiap kes sah, pilih jenis langkah, tambah catatan (pilihan) dan tekan Rekod langkah, atau Mohon kelulusan Pengetua.","Unit Bimbingan & Kaunseling":"Tempahan kaunseling murid dipaparkan di bawah. Pada kes yang sah, tekan kotak Sah, pilih jenis langkah sesi dan tekan Rekod langkah.","Pengetua":"Tekan kotak Lewat 24 jam atau Menunggu kelulusan untuk menapis senarai. Pada kes yang menunggu kelulusan, tekan Luluskan atau Minta semakan semula. Kes sah yang lain juga boleh diminta semakan semula."},
+rank=d=>d.ap=="m"?0:lateF(d)?1:2;
+let FILT="";
+const shown=()=>{const L=D.filter(FL[FILT]||FL[""]).slice().reverse();if(ROLE=="Pengetua")L.sort((a,b)=>rank(a)-rank(b));return L};
 let db=null,auth=null,CL=[],PS=null,SB=0,gC=false,gM=false,unsub=[],queue=Promise.resolve(),pend=false;
 if(cfgOk){const app=initializeApp(FIREBASE_CONFIG);db=getFirestore(app);auth=getAuth(app)}else $("cfg").hidden=false;
 
@@ -282,7 +292,7 @@ if(ROLE=="Unit Bimbingan & Kaunseling")unsub.push(onSnapshot(collection(db,"book
 
 if(auth)onAuthStateChanged(auth,u=>{const r=u?Object.keys(STAFF).find(k=>STAFF[k]==u.email):null;
 if(u&&!r){signOut(auth);return}
-ROLE=r||null;if(ROLE)start();else stop();panel()});
+ROLE=r||null;FILT="";if(ROLE)start();else stop();panel()});
 if(db){onSnapshot(doc(db,"meta","classes"),s=>{CL=s.exists()?(s.data().list||[]):[];fillClasses()},()=>{});
 onSnapshot(doc(db,"meta","stats"),s=>{PS=s.exists()?s.data():null;if(location.hash=="#statistik")stat()},()=>{})}
 
@@ -319,14 +329,14 @@ im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("Gambar tidak dapat dibaca."
 let T=[];
 const TOP=["Tekanan atau emosi","Keluarga","Rakan sebaya atau buli","Pelajaran","Hubungan atau tingkah laku","Lain-lain"],
 SH={"Guru Disiplin":"Guru Disiplin","PK HEM":"PK HEM","Unit Bimbingan & Kaunseling":"UBK","Pengetua":"Pengetua"},
-PERM={"Guru Disiplin":"vumcd","PK HEM":"rq","Unit Bimbingan & Kaunseling":"r","Pengetua":"ls"},
-LG={"PK HEM":["Ibu bapa atau penjaga dihubungi","Perjumpaan dengan murid terlibat","Tindakan disiplin dilaksanakan","Pemantauan berkala dimulakan"],"Unit Bimbingan & Kaunseling":["Sesi kaunseling dijadualkan","Sesi kaunseling selesai","Dirujuk kepada pakar luar"]},
+PERM={"Guru Disiplin":"vumcd","PK HEM":"rq","Unit Bimbingan & Kaunseling":"r","Pengetua":"lsn"},
+LG={"PK HEM":["Ibu bapa atau penjaga dihubungi melalui telefon","Perjumpaan dengan ibu bapa atau penjaga","Perjumpaan dengan murid terlibat (nasihat)","Surat amaran dikeluarkan","Perjanjian tingkah laku ditandatangani","Tindakan disiplin dilaksanakan","Dirujuk kepada Unit Bimbingan & Kaunseling","Dirujuk kepada agensi luar","Pemantauan berkala dimulakan","Lain-lain (nyatakan dalam catatan)"],"Unit Bimbingan & Kaunseling":["Sesi kaunseling dijadualkan","Sesi kaunseling individu selesai","Sesi kaunseling dengan ibu bapa atau penjaga","Pemantauan susulan dijadualkan","Dirujuk kepada pakar luar","Lain-lain (nyatakan dalam catatan)"]},
 bb=s=>{const k={p:["Menunggu Pengesahan","wn"],k:["Disahkan","ok"],x:["Selesai","mu"]}[s]||["Tidak diketahui","mu"];return `<span class="k ${k[1]}">${k[0]}</span>`},
 vact=x=>{const i=esc(x.id),ap=x.ap=="m"?"Menunggu kelulusan Pengetua":x.ap=="l"?"Diluluskan Pengetua":x.ap=="s"?"Diminta semakan semula oleh Pengetua":"";
 let h=ap?`<p class="m">Kelulusan Pengetua: <b>${ap}</b></p>`:"";
 if(ROLE=="Guru Disiplin")h+=`<p><button class="b" data-i="${i}" data-a="c">Tandakan kes selesai</button></p>`;
-else if(LG[ROLE])h+=`<p><select style="width:auto">${LG[ROLE].map(o=>`<option>${o}</option>`).join("")}</select> <button class="b o" data-i="${i}" data-a="r">Rekod langkah</button>${ROLE=="PK HEM"&&x.ap!="m"&&x.ap!="l"?` <button class="b" data-i="${i}" data-a="q">Mohon kelulusan Pengetua</button>`:""}</p>`;
-else if(ROLE=="Pengetua"&&x.ap=="m")h+=`<p><button class="b ok" data-i="${i}" data-a="l">Luluskan</button> <button class="b" data-i="${i}" data-a="s">Minta semakan semula</button></p>`;
+else if(LG[ROLE])h+=`<p><select style="width:auto;max-width:100%">${LG[ROLE].map(o=>`<option>${esc(o)}</option>`).join("")}</select> <input style="width:auto;min-width:220px" maxlength="200" placeholder="Catatan (pilihan)"> <button class="b o" data-i="${i}" data-a="r">Rekod langkah</button>${ROLE=="PK HEM"&&x.ap!="m"&&x.ap!="l"?` <button class="b" data-i="${i}" data-a="q">Mohon kelulusan Pengetua</button>`:""}</p>`;
+else if(ROLE=="Pengetua")h+=`<p><input style="width:auto;min-width:240px" maxlength="200" placeholder="Arahan atau sebab (pilihan)"> ${x.ap=="m"?`<button class="b ok" data-i="${i}" data-a="l">Luluskan</button> `:""}${x.ap!="s"?`<button class="b" data-i="${i}" data-a="s">Minta semakan semula</button>`:""}</p>`;
 return h};
 
 function bookings(){const e=$("bkl");if(ROLE!="Unit Bimbingan & Kaunseling"){e.innerHTML="";return}
@@ -371,9 +381,11 @@ return{ok,bad}}
 function panel(){$("lf").hidden=!!ROLE;$("pa").hidden=!ROLE;if(!ROLE)return;if(!gC){$("who").textContent="Log masuk sebagai "+ROLE;$("st").innerHTML="";$("bkl").innerHTML="";$("ls").innerHTML='<div class="c">Memuatkan data…</div>';return}
 const gd=ROLE=="Guru Disiplin",see=gd||ROLE=="PK HEM",n=s=>D.filter(d=>d.s==s).length;
 $("who").textContent="Log masuk sebagai "+ROLE;$("rd").textContent=RO[ROLE];$("rs").hidden=false;
-$("st").innerHTML=[["Jumlah",D.length],["Menunggu",n("p")],["Sah",n("v")],["Tidak cukup bukti",n("u")],["Palsu",n("m")],["Selesai",n("c")],["Tempahan kaunseling",SB],["Lewat 24 jam",D.filter(d=>d.s=="p"&&d.ts&&Date.now()-d.ts>864e5).length],["Menunggu kelulusan",D.filter(d=>d.ap=="m").length]].map(a=>`<div><b>${a[1]}</b><br>${a[0]}</div>`).join("");
+const cnt=[["Jumlah",D.length,""],["Menunggu",n("p"),"p"],["Sah",n("v"),"v"],["Tidak cukup bukti",n("u"),"u"],["Palsu",n("m"),"m"],["Selesai",n("c"),"c"],["Tempahan kaunseling",SB,null],["Lewat 24 jam",D.filter(lateF).length,"late"],["Menunggu kelulusan",D.filter(d=>d.ap=="m").length,"ap"]];
+$("st").innerHTML=cnt.map(a=>a[2]===null?`<div><b>${a[1]}</b><br>${a[0]}</div>`:`<button type="button" data-f="${a[2]}"${FILT===a[2]?' class="on"':""}><b>${a[1]}</b>${a[0]}</button>`).join("");
+$("hint").textContent=HINT[ROLE]||"";
 bookings();
-$("ls").innerHTML=D.length?D.slice().reverse().map(x=>`<div class="c"><b>${esc(x.id)}</b>${bg(x.s)}<p><b>${CAT[x.c]}</b> · ${esc(x.dt)} ${esc(x.tm)} · ${esc(x.lc)}</p><p>${esc(x.ds)}</p>${x.at?att(x):""}<p class="m">Murid terlibat: ${esc(x.wh)} · Pengadu: ${see?esc(x.rp)+(x.ri?" · IC "+mask(x.ri):""):"🔒 Dirahsiakan"}</p>${tl(x)}${x.s=="p"?(gd?`<p><button class="b ok" data-i="${esc(x.id)}" data-a="v">Sah – mulakan intervensi</button> <button class="b" data-i="${esc(x.id)}" data-a="u">Bukti tidak mencukupi</button> <button class="b bd" data-i="${esc(x.id)}" data-a="m">Palsu / berniat jahat</button></p>`:`<p class="m">Menunggu saringan Guru Disiplin.</p>`):x.s=="v"?`<p class="m">✔ Kes dikongsi dengan PK HEM, UBK dan Pengetua.</p>${vact(x)}`:gd?`<p><button class="b o" data-i="${esc(x.id)}" data-a="d">Buang kes</button></p>`:""}</div>`).join(""):`<div class="c">Belum ada aduan diterima.</div>`;
+const L=shown();$("ls").innerHTML=(FILT?`<p class="m">Tapisan: <b>${FN[FILT]}</b> (${L.length} kes). Tekan kotak yang sama untuk papar semua.</p>`:"")+(L.length?L.map(x=>`<div class="c"><b>${esc(x.id)}</b>${bg(x.s)}${lateF(x)?'<span class="k bd">Lewat 24 jam</span>':""}<p><b>${CAT[x.c]}</b> · ${esc(x.dt)} ${esc(x.tm)} · ${esc(x.lc)}</p><p>${esc(x.ds)}</p>${x.at?att(x):""}<p class="m">Murid terlibat: ${esc(x.wh)}${x.sk?" · Saksi: "+esc(x.sk):""} · Pengadu: ${see?esc(x.rp)+(x.ri?" · IC "+mask(x.ri):""):"🔒 Dirahsiakan"}</p>${tl(x)}${x.s=="p"?(gd?`<p><button class="b ok" data-i="${esc(x.id)}" data-a="v">Sah – mulakan intervensi</button> <button class="b" data-i="${esc(x.id)}" data-a="u">Bukti tidak mencukupi</button> <button class="b bd" data-i="${esc(x.id)}" data-a="m">Palsu / berniat jahat</button></p>`:`<p class="m">Menunggu saringan Guru Disiplin.</p>${ROLE=="Pengetua"&&lateF(x)?`<p><button class="b" data-i="${esc(x.id)}" data-a="n">Ingatkan Guru Disiplin</button></p>`:""}`):x.s=="v"?`<p class="m">✔ Kes dikongsi dengan PK HEM, UBK dan Pengetua.</p>${vact(x)}`:gd?`<p><button class="b o" data-i="${esc(x.id)}" data-a="d">Buang kes</button></p>`:""}</div>`).join(""):`<div class="c">${D.length?"Tiada kes dalam kategori ini.":"Belum ada aduan diterima."}</div>`);
 roster()}
 
 $("f").onsubmit=async e=>{e.preventDefault();const f=e.target,er=t=>{$("fe").textContent=t},n=$("rn").value,k=$("rk").value,ic=digits($("ri").value);
@@ -384,7 +396,7 @@ const sb=f.querySelector("button.b");sb.disabled=true;er("");
 let at=null;const fl=$("fl").files[0];
 if(fl){try{at=await prep(fl)}catch(x){sb.disabled=false;return er(x.message)}if(at.u.length>8e5){sb.disabled=false;return er("Lampiran terlalu besar. Cuba fail yang lebih kecil.")}}
 const id=rid("ESH-"),r={id,c:+$("ct").value,dt:$("dt").value,tm:$("tm").value,lc:$("lc").value,wh:$("wh").value,ds:$("ds").value,rp:n.trim()+", "+k,ri:ic,nn:norm(n),kn:norm(k),ts:Date.now(),s:"p",g:[fmt(Date.now())+" – Aduan diterima"]};
-if(at)r.at=at;
+if(at)r.at=at;const sk=$("sk").value.trim();if(sk)r.sk=sk;
 try{const b=writeBatch(db);b.set(doc(db,"complaints",id),r);b.set(doc(db,"status",id),stDoc(r,"c"));await b.commit()}
 catch(x){sb.disabled=false;return er(x.code=="permission-denied"?"Nama, kelas dan No. IC tidak sepadan dengan rekod sekolah, atau anda disekat daripada menghantar aduan.":"Aduan tidak dapat dihantar. Semak sambungan internet dan cuba lagi.")}
 f.reset();$("dt").value=today();f.hidden=true;sb.disabled=false;$("done").hidden=false;
@@ -405,9 +417,11 @@ if(pf){const q=D.find(d=>d.id==pf.dataset.f);if(q&&q.at&&/^data:application\/pdf
 const b=e.target.closest("button[data-a]");if(!b||!ROLE)return;const a=b.dataset.a,x=D.find(d=>d.id==b.dataset.i);if(!x||!(PERM[ROLE]||"").includes(a))return;
 const lg=t=>{x.g.push(fmt(Date.now())+" – "+t);save()};
 if(a=="d"){if("umc".includes(x.s)&&confirm("Buang kes "+x.id+" secara kekal?")){D.splice(D.indexOf(x),1);save()}}
-else if(a=="r"){if(x.s=="v")lg(SH[ROLE]+": "+b.parentNode.querySelector("select").value)}
+else if(a=="r"){if(x.s=="v"){const p=b.parentNode,sel=p.querySelector("select"),nt=p.querySelector("input");lg(SH[ROLE]+": "+sel.value+(nt&&nt.value.trim()?" ("+nt.value.trim()+")":""))}}
 else if(a=="q"){if(x.s=="v"&&x.ap!="m"&&x.ap!="l"){x.ap="m";lg("PK HEM: Mohon kelulusan Pengetua untuk tindakan lanjut")}}
-else if(a=="l"||a=="s"){if(x.s=="v"&&x.ap=="m"){x.ap=a;lg(a=="l"?"Pengetua: Tindakan lanjut diluluskan":"Pengetua: Diminta semakan semula")}}
+else if(a=="l"){if(x.s=="v"&&x.ap=="m"){const nt=b.parentNode.querySelector("input");x.ap="l";lg("Pengetua: Tindakan lanjut diluluskan"+(nt&&nt.value.trim()?" ("+nt.value.trim()+")":""))}}
+else if(a=="s"){if(x.s=="v"&&x.ap!="s"){const nt=b.parentNode.querySelector("input");x.ap="s";lg("Pengetua: Diminta semakan semula"+(nt&&nt.value.trim()?" ("+nt.value.trim()+")":""))}}
+else if(a=="n"){if(lateF(x))lg("Pengetua: Peringatan kepada Guru Disiplin supaya menyaring aduan ini segera")}
 else if(MSG[a]&&(a=="c"?x.s=="v":x.s=="p")){x.s=a;lg(MSG[a]);if(a=="m"){const m=M.find(s=>digits(s.i)==x.ri);if(m){m.x=(m.x||0)+1;if(m.x>=2)m.b=true;saveM()}}}
 panel()};
 
@@ -464,6 +478,7 @@ if(c=="k"&&t.s=="p"){const q=b.closest(".c").querySelectorAll("input"),d=q[0].va
 else if(c=="x"&&t.s=="k"){t.s="x";t.g.push(fmt(Date.now())+" – Sesi selesai")}else return;
 saveT();panel()};
 
+$("st").onclick=e=>{const b=e.target.closest("button[data-f]");if(!b)return;FILT=FILT===b.dataset.f?"":b.dataset.f;panel()};
 addEventListener("hashchange",go);go();
 
 </script>
